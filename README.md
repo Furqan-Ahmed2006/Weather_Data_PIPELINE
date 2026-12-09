@@ -11,7 +11,7 @@ This project implements an end-to-end data pipeline that:
 1. **Fetches** real-time weather data from the Open-Meteo API
 2. **Transforms** raw JSON data into clean, structured CSV format
 3. **Trains** a machine learning model to predict future temperatures based on weather features
-4. **Stores** historical data in a cloud-based MySQL database
+4. **Stores** historical data in a cloud-based(superbase) PostgreSQL database
 5. **Serves** predictions through an interactive web application
 
 The pipeline is designed to be automated and scalable, with CI/CD integration via GitHub Actions.
@@ -24,7 +24,7 @@ The pipeline is designed to be automated and scalable, with CI/CD integration vi
 - ✅ **Data Transformation** - Cleans and prepares data for ML model training
 - ✅ **ML Model Training** - Trains a Random Forest Regressor for temperature prediction
 - ✅ **Model Versioning** - Only saves improved models (based on Mean Absolute Error)
-- ✅ **Cloud Database Integration** - Connects to MySQL for data persistence
+- ✅ **Cloud Database Integration** - Connects to PostgreSQL(Superbase) for data persistence
 - ✅ **Interactive Web App** - Streamlit application for real-time predictions
 - ✅ **CI/CD Automation** - GitHub Actions workflow for automated pipeline execution
 - ✅ **Environment Configuration** - Secure credential management via `.env` file
@@ -70,7 +70,7 @@ Weather_Data_PIPELINE/
    - Exports cleaned data to `clean_weather.csv`
 
 ### 3. **Model Training (`train_model.py`)**
-   - Connects to a cloud-based **MySQL database** using credentials from `.env`
+   - Connects to a cloud-based **PostgreSQL database** using credentials from `.env`
    - Fetches historical weather data from the database
    - **Trains a Random Forest Regressor** with 100 decision trees
    - Splits data into 80% training and 20% testing sets
@@ -145,7 +145,7 @@ https://weatherdatapipeline-8wmwjx4jjimgpegrsqetyc.streamlit.app/
 
 ### Prerequisites
 - Python 3.8+
-- MySQL database (cloud or local)
+- PostgreSQL database (cloud or local)
 - Git
 
 ### Step 1: Clone the Repository
@@ -177,7 +177,7 @@ DB_NAME=weather_db
 ```
 
 ### Step 5: Set Up Database
-Create the required table in your MySQL database:
+Create the required table in your PostgreSQL database:
 ```sql
 CREATE TABLE weather_history (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -249,7 +249,7 @@ The model uses the following features for prediction:
 | `requests` | HTTP API calls |
 | `pandas` | Data manipulation & analysis |
 | `scikit-learn` | Machine learning models |
-| `mysql-connector-python` | MySQL database connection |
+| `pgsql-connector-python` | PgSQL database connection |
 | `python-dotenv` | Environment variable management |
 | `streamlit` | Web application framework |
 | `streamlit-autorefresh` | Auto-refresh functionality |
