@@ -1,7 +1,7 @@
 {
     "latitude": 31.528997,
     "longitude": 74.38995,
-    "generationtime_ms": 0.27441978454589844,
+    "generationtime_ms": 0.506281852722168,
     "utc_offset_seconds": 0,
     "timezone": "GMT",
     "timezone_abbreviation": "GMT",
@@ -18,15 +18,15 @@
         "wind_speed_10m": "km/h"
     },
     "current": {
-        "time": "2026-12-27T00:15",
+        "time": "2026-12-27T06:45",
         "interval": 900,
-        "temperature_2m": 10.2,
-        "relative_humidity_2m": 93,
-        "apparent_temperature": 9.8,
+        "temperature_2m": 16.6,
+        "relative_humidity_2m": 67,
+        "apparent_temperature": 16.2,
         "precipitation": 0.0,
         "rain": 0.0,
-        "weather_code": 1,
-        "wind_speed_10m": 1.0
+        "weather_code": 0,
+        "wind_speed_10m": 3.7
     },
     "hourly_units": {
         "time": "iso8601",
